@@ -8,7 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@300;600;800&family=DM+Sans:wght@400;500;600;700&family=Jost:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="preload" href="assets/fonts/BrandonHandwriting.ttf" as="font" type="font/ttf" crossorigin />
 <style>
+/* Brandon's own handwriting, used for the Bio section's prose and Polaroid
+   captions. One weight only: font-synthesis:none on its users stops the browser
+   faking a bold, which smears the thin pen strokes. */
+@font-face{font-family:'Brandon Hand';src:url('assets/fonts/BrandonHandwriting.ttf') format('truetype');
+  font-weight:400;font-style:normal;font-display:swap;}
 :root{
   --ink:#1C2226; --paper:#FAF7F0; --turquoise:#2E9B94; --coral:#E8735A;
   --mustard:#E8B33D; --stone:#8B8D85; --line:#E4E0D6; --cream:#F2EFE6; --forest:#1F3A2E;
@@ -127,11 +133,19 @@ h2{font-family:'Overpass',sans-serif;font-weight:800;font-size:clamp(1.9rem,4vw,
     minmax(0,1fr) [full-end];}
 .bio-body>*{grid-column:text;}
 .bio-body>.bio-photos{grid-column:full;}
-.bio-block p{font-size:clamp(1.05rem,.9rem + .6vw,1.2rem);line-height:1.7;
-  color:#3A3D34;margin-bottom:20px;font-weight:400;}
+/* Handwritten, so it runs larger than the rest of the page's body text: the pen
+   strokes are thin and the glyphs set wide, and at DM Sans sizes it reads faint.
+   Colour is ink, not the softer #3A3D34 the typeset version used, for the same
+   reason. The 680px column now holds ~60 characters a line in this face. */
+.bio-block p{font-family:'Brandon Hand','DM Sans',sans-serif;font-synthesis:none;
+  font-size:clamp(1.3rem,1.05rem + .8vw,1.6rem);line-height:1.6;
+  color:#262B2E;margin-bottom:22px;font-weight:400;}
 .bio-block p:last-child{margin-bottom:0;}
-.bio-block .bio-lead{font-weight:600;color:var(--ink);
-  font-size:clamp(1.15rem,1rem + .5vw,1.34rem);}
+/* No bold in a single-weight hand, so the lead stands out by size and a
+   highlighter swipe instead. */
+.bio-block .bio-lead{color:var(--ink);font-size:clamp(1.5rem,1.15rem + 1vw,1.95rem);line-height:1.45;}
+.bio-lead mark{background:linear-gradient(transparent 58%,rgba(232,179,61,.45) 58%,rgba(232,179,61,.45) 92%,transparent 92%);
+  color:inherit;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
 
 /* Scaffolding only — every .bio-todo comes out when the real copy is pasted in.
    Deliberately styled to look unfinished so it can't ship by accident. */
@@ -144,7 +158,7 @@ h2{font-family:'Overpass',sans-serif;font-weight:800;font-size:clamp(1.9rem,4vw,
    the shorter one's bottom margin, which is exactly where a Polaroid keeps it. */
 .bio-photos{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;
   gap:clamp(18px,3vw,38px);margin:14px 0;}
-.polaroid{--rot:0deg;--cap-size:.68rem;--cap-lh:1.4;--cap-pt:14px;--cap-pb:18px;
+.polaroid{--rot:0deg;--cap-size:1.12rem;--cap-lh:1.3;--cap-pt:14px;--cap-pb:18px;
   position:relative;background:#fff;padding:14px 14px 0;border-radius:3px;
   width:100%;max-width:340px;flex:0 1 auto;
   box-shadow:0 1px 2px rgba(28,34,38,.10),0 14px 30px rgba(28,34,38,.13);}
@@ -181,8 +195,8 @@ h2{font-family:'Overpass',sans-serif;font-weight:800;font-size:clamp(1.9rem,4vw,
    ~40px of caption band below. */
 .pl-cap{display:flex;gap:8px;align-items:baseline;
   padding:var(--cap-pt) 2px var(--cap-pb);
-  font-family:'Jost',sans-serif;font-weight:500;font-size:var(--cap-size);letter-spacing:.06em;
-  line-height:var(--cap-lh);color:var(--stone);text-wrap:balance;transition:color .3s;}
+  font-family:'Brandon Hand','Jost',sans-serif;font-synthesis:none;font-weight:400;font-size:var(--cap-size);
+  letter-spacing:0;line-height:var(--cap-lh);color:#3A3F42;text-wrap:balance;transition:color .3s;}
 /* A frame whose group is captioned elsewhere: no text, but it still needs the
    deep bottom margin or it stops reading as a Polaroid. Derived from the same
    tokens as .pl-cap so the blank band can't drift out of step with a real one. */
@@ -558,7 +572,7 @@ footer{border-top:1px solid var(--line);padding:32px;text-align:center;
     <div class="bio-body">
 
       <div class="bio-block reveal">
-        <p class="bio-lead">I'm an Agricultural Business Management student at NC State, working at the intersection of GIS, agriculture, and civic technology.</p>
+        <p class="bio-lead">I'm an Agricultural Business Management student at NC State, working at the intersection of <mark>GIS, agriculture, and civic technology.</mark></p>
         <p>I grew up going to state parks with my parents most weekends, my parents wanted to inspire a love in me for nature but also for learning about the world around me. Somewhere in those trips, watching how a trail wound around a ridge or why a river cut where it cut, I got interested in why places look the way they do. There's a photo of me at maybe seven years old holding up a world map almost as big as I was, grinning like I'd just discovered something nobody else knew. In a lot of ways I haven't stopped holding up that map since. It just got more accurate, and I got better at explaining why it mattered.</p>
       </div>
 
