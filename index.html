@@ -141,11 +141,8 @@ h2{font-family:'Overpass',sans-serif;font-weight:800;font-size:clamp(1.9rem,4vw,
   font-size:clamp(1.3rem,1.05rem + .8vw,1.6rem);line-height:1.6;
   color:#262B2E;margin-bottom:22px;font-weight:400;}
 .bio-block p:last-child{margin-bottom:0;}
-/* No bold in a single-weight hand, so the lead stands out by size and a
-   highlighter swipe instead. */
+/* No bold in a single-weight hand, so the lead stands out by size alone. */
 .bio-block .bio-lead{color:var(--ink);font-size:clamp(1.5rem,1.15rem + 1vw,1.95rem);line-height:1.45;}
-.bio-lead mark{background:linear-gradient(transparent 58%,rgba(232,179,61,.45) 58%,rgba(232,179,61,.45) 92%,transparent 92%);
-  color:inherit;padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone;}
 
 /* Scaffolding only — every .bio-todo comes out when the real copy is pasted in.
    Deliberately styled to look unfinished so it can't ship by accident. */
@@ -358,24 +355,14 @@ h2{font-family:'Overpass',sans-serif;font-weight:800;font-size:clamp(1.9rem,4vw,
 }
 
 /* ---- APPS ---- */
-.apps-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);margin-top:56px;}
-@media(max-width:700px){.apps-grid{grid-template-columns:1fr;}}
+.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);margin-top:56px;}
+@media(max-width:860px){.apps-grid{grid-template-columns:1fr;}}
 .app-card{background:var(--ink);color:#fff;padding:44px 36px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:background .3s;}
 .app-card:hover{background:#000;}
 .app-name{font-family:'Overpass',sans-serif;font-size:1.3rem;font-weight:600;text-transform:uppercase;}
 .app-domain{font-size:.78rem;color:var(--mustard);font-family:monospace;}
 .app-desc{font-size:.88rem;color:rgba(255,255,255,.6);line-height:1.55;margin-top:4px;}
-.app-arrow{margin-top:14px;font-family:'Jost',sans-serif;font-size:.75rem;color:rgba(255,255,255,.5);letter-spacing:.04em;text-transform:uppercase;}
-
-/* ---- FIELD NOTES + MAP ---- */
-.field{background:linear-gradient(160deg,var(--forest),#0F221A);color:#fff;}
-.field h2{color:#fff;}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:56px;align-items:start;}
-@media(max-width:800px){.field-grid{grid-template-columns:1fr;}}
-.field-story p{font-size:.98rem;line-height:1.75;color:rgba(255,255,255,.78);margin-bottom:16px;}
-.map-placeholder{aspect-ratio:1/1;border:1px dashed rgba(255,255,255,.25);border-radius:14px;
-  display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.4);font-size:.78rem;
-  letter-spacing:.03em;text-align:center;padding:24px;font-family:'Jost',sans-serif;}
+.app-arrow{margin-top:auto;padding-top:14px;font-family:'Jost',sans-serif;font-size:.75rem;color:rgba(255,255,255,.5);letter-spacing:.04em;text-transform:uppercase;}
 
 /* ---- CONTACT ---- */
 .contact{text-align:center;}
@@ -572,7 +559,7 @@ footer{border-top:1px solid var(--line);padding:32px;text-align:center;
     <div class="bio-body">
 
       <div class="bio-block reveal">
-        <p class="bio-lead">I'm an Agricultural Business Management student at NC State, working at the intersection of <mark>GIS, agriculture, and civic technology.</mark></p>
+        <p class="bio-lead">I'm an Agricultural Business Management student at NC State, working at the intersection of GIS, agriculture, and civic technology.</p>
         <p>I grew up going to state parks with my parents most weekends, my parents wanted to inspire a love in me for nature but also for learning about the world around me. Somewhere in those trips, watching how a trail wound around a ridge or why a river cut where it cut, I got interested in why places look the way they do. There's a photo of me at maybe seven years old holding up a world map almost as big as I was, grinning like I'd just discovered something nobody else knew. In a lot of ways I haven't stopped holding up that map since. It just got more accurate, and I got better at explaining why it mattered.</p>
       </div>
 
@@ -721,20 +708,12 @@ footer{border-top:1px solid var(--line);padding:32px;text-align:center;
         <div class="app-desc">A free and simple whiteboard web app for desktop</div>
         <div class="app-arrow">Visit ↗</div>
       </a>
-    </div>
-  </div>
-</section>
-
-<section class="field">
-  <div class="wrap reveal">
-    <div class="eyebrow" style="color:var(--mustard)">Places I've Been</div>
-    <h2>Field Notes</h2>
-    <div class="field-grid">
-      <div class="field-story">
-          <p>GIS work happens almost entirely on a screen, so I keep one habit that doesn't — a running collection of Field Notes memo books. Drawings, observations, the first rough sketch of a project idea before it ever touches ArcGIS.</p>
-          <p>Photos and sketches from those memo books are pinned to the map here, tied to wherever they were actually written.</p>
-      </div>
-      <div class="map-placeholder">Leaflet map — pins for where you've actually worked, tied to real field-note entries once they exist</div>
+      <a class="app-card" href="https://cowkart.brandonestevez.com" target="_blank" rel="noopener">
+        <div class="app-name">CowKart</div>
+        <div class="app-domain">cowkart.brandonestevez.com</div>
+        <div class="app-desc">A goofy farm-themed party kart racer for game night. The race plays on one shared screen, and everyone steers from their own phone by scanning a QR code.</div>
+        <div class="app-arrow">Visit ↗</div>
+      </a>
     </div>
   </div>
 </section>
@@ -894,8 +873,8 @@ function progressBlock(pct) {
 
 /* ═══════════════════════════════════════
    RECORD MODAL
-   Renders a plain record, not a project, so the Field Notes map can reuse it
-   by handing over a note instead of rewiring anything. Every slot is optional
+   Renders a plain record, not a project, so anything else that wants this
+   modal can hand over its own record instead of rewiring it. Every slot is optional
    except title — a record without links or progress just renders fewer rows.
 
      { media:  {g1, g2, caption, src, alt} | null
